@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Danh sách Users</title>
+</head>
+<body>
+  <h1>Danh sách Users</h1>
+  <ul id="user-list"></ul>
+
+  <script>
+    // gọi API backend
+    fetch('/users')
+      .then(res => res.json())
+      .then(data => {
+        const ul = document.getElementById('user-list');
+        ul.innerHTML = data.map(u => `<li>${u.id} - ${u.username} - ${u.email}</li>`).join('');
+      })
+      .catch(err => console.error(err));
+  </script>
+</body>
+</html>
